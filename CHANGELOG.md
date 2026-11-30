@@ -4,6 +4,7 @@ Versions follow [semver](https://semver.org). Before 1.0, minor versions may cha
 
 ## Unreleased
 
+- **Paste-your-own verifier.** The live page takes a pasted `{ fields, proof }` item and a root, checks it with the same `leafHash`/`proofPath` path as the settlements table, and fails closed on bad JSON, missing fields, wrong types, or short hex. For #1.
 - **Normative job id.** `jobId = keccak256(abi.encode(JOB_ID_TAG, genesis, channelId, uint64 settledBlock, uint32 eventIndex))` with `JOB_ID_TAG = keccak256("FlopReceiptRoot.jobId.v1")`. JS `jobId`/`encodeJobId`, Solidity `jobIdOf`/`JOB_ID_TAG`, README section, and 6 vectors from an independent Python generator, checked by node and forge. Leaf format and root unchanged. For #4.
 
 ## 0.3.2 (2026-11-26)

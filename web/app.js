@@ -2,6 +2,7 @@
 // Solidity contract all compute the same leaf: keccak(keccak(abi.encode(LEAF_TYPEHASH, ...fields))).
 import { leafHash, hex, unhex } from './lib/codec.mjs';
 import { proofPath } from './lib/merkle.mjs';
+import { verifyPaste } from './paste.mjs';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -66,6 +67,21 @@ $('reset').addEventListener('click', () => {
   check(current.fields, current.proof);
 });
 $('pick').addEventListener('change', () => load($('pick').value).catch((e) => ($('meta').textContent = e.message)));
+
+$('paste-check').addEventListener('click', () => {
+  const r = verifyPaste($('paste-item').value, $('paste-root').value, { leafHash, proofPath, hex, unhex });
+  if (r.status === 'error') {
+    $('paste-verdict').innerHTML = `<p class="bad"><strong>Invalid.</strong> ${esc(r.message)}</p>`;
+    $('paste-steps').innerHTML = '';
+    return;
+  }
+  $('paste-verdict').innerHTML = r.ok
+    ? `<p class="ok"><strong>Verified.</strong> This settlement is in the root. A contract holding this root would accept it.</p>`
+    : `<p class="bad"><strong>Rejected.</strong> The recomputed path ends at <code>${esc(short(hex(r.path.at(-1))))}</code>, not the root. A contract would refuse to pay.</p>`;
+  $('paste-steps').innerHTML = '<table><tr><th>Step</th><th>Hash</th></tr>' +
+    r.path.map((h, i) => `<tr><td>${i === 0 ? 'leaf' : `hash with sibling ${i}`}</td><td><code>${esc(hex(h))}</code></td></tr>`).join('') +
+    `<tr><td>root</td><td><code>${esc(r.root)}</code></td></tr></table>`;
+});
 
 // Show the latest epoch if CI managed to build one; otherwise the signed test epoch.
 const avail = [];
