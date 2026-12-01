@@ -21,3 +21,7 @@ code { font-size: 12px; word-break: break-all; }
 .bad { color: var(--danger, #cf222e); }
 a { color: var(--accent-strong, var(--accent)); }
 .wrap { overflow-x: auto; }
+.stack { display: grid; gap: 12px; margin: 10px 0; }
+input[type="text"], textarea { font: inherit; font-size: 16px; padding: 10px 14px; border-radius: var(--radius-control, 18px); border: 1px solid var(--border); background: var(--background); color: var(--foreground); width: 100%; min-width: 0; box-sizing: border-box; }
+#paste-item { min-height: 10rem; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.45; }
+#paste-root { resize: none; field-sizing: content; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.45; overflow-wrap: anywhere; }

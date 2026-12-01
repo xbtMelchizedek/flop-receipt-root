@@ -45,6 +45,18 @@
     <div class="actions"><button id="tamper" type="button">Add 1 planck to minerPaid</button> <button id="reset" type="button" class="secondary">Reset</button></div>
     <div id="steps" class="wrap"></div>
   </section>
+
+  <section class="panel">
+    <h2>Paste your own</h2>
+    <p class="muted">Paste one <code>items[]</code> entry from an epoch file, and the root to check it against.</p>
+    <div class="stack">
+      <label>Settlement and proof <textarea id="paste-item" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{ "fields": { ... }, "proof": [ ... ] }'></textarea></label>
+      <label>Root <textarea id="paste-root" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="0x…"></textarea></label>
+    </div>
+    <div class="actions"><button id="paste-check" type="button">Check</button></div>
+    <div id="paste-verdict" role="status" aria-live="polite"></div>
+    <div id="paste-steps" class="wrap"></div>
+  </section>
 </main>
 <script type="module" src="app.js"></script>
 </body>
